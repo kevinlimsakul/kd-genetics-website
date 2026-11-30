@@ -116,6 +116,11 @@ export default function Footer({ homeHref = "/" }: { homeHref?: string }) {
                   {t("footer.nav.shop")}
                 </Link>
               </li>
+              <li>
+                <Link href="/member" className="hover:text-white transition-colors">
+                  {t("footer.nav.member")}
+                </Link>
+              </li>
             </ul>
           </div>
 
