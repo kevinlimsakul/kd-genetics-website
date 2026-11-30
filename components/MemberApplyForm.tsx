@@ -31,7 +31,9 @@ export default function MemberApplyForm() {
   const { t, lang, setLang } = useLanguage();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [via, setVia] = useState<"whatsapp" | "line">("whatsapp");
   const [whatsapp, setWhatsapp] = useState("");
+  const [lineId, setLineId] = useState("");
   const [reason, setReason] = useState<(typeof REASONS)[number] | "">("");
   const [details, setDetails] = useState("");
   const [photo, setPhoto] = useState<string | null>(null);
@@ -44,6 +46,9 @@ export default function MemberApplyForm() {
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("lang") === "th") setLang("th");
   }, [setLang]);
+  useEffect(() => {
+    if (lang === "th") setVia("line");
+  }, [lang]);
 
   const pick = async (file: File | undefined) => {
     if (!file) return;
@@ -68,7 +73,7 @@ export default function MemberApplyForm() {
       const res = await fetch("/api/member/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, whatsapp, reason, details, photo, lang, website: honey }),
+        body: JSON.stringify({ name, email, via, whatsapp: via === "whatsapp" ? whatsapp : "", lineId: via === "line" ? lineId : "", reason, details, photo, lang, website: honey }),
       });
       if (!res.ok) throw new Error();
       setStatus("done");
@@ -105,15 +110,33 @@ export default function MemberApplyForm() {
         <input id="mb-name" required maxLength={120} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={field} />
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-4">
-        <div className="space-y-2">
-          <label htmlFor="mb-email" className={label}>{t("mb.label.email")}</label>
-          <input id="mb-email" type="email" required maxLength={160} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={field} />
+      <div className="space-y-2">
+        <label htmlFor="mb-email" className={label}>{t("mb.label.email")}</label>
+        <input id="mb-email" type="email" required maxLength={160} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={field} />
+      </div>
+
+      <div className="space-y-2.5">
+        <p className={label}>{t("mb.label.contact")}</p>
+        <div className="grid grid-cols-2 gap-1.5">
+          {(["whatsapp", "line"] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              onClick={() => setVia(v)}
+              aria-pressed={via === v}
+              className={`h-11 rounded-lg border text-sm transition-colors ${
+                via === v ? "bg-[#1E1E1E] border-[#1E1E1E] text-white" : "border-black/10 text-[#1E1E1E] hover:border-black/30"
+              }`}
+            >
+              {v === "whatsapp" ? "WhatsApp" : "LINE"}
+            </button>
+          ))}
         </div>
-        <div className="space-y-2">
-          <label htmlFor="mb-wa" className={label}>{t("mb.label.whatsapp")}</label>
-          <input id="mb-wa" type="tel" required maxLength={30} autoComplete="tel" placeholder="+66 …" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className={field} />
-        </div>
+        {via === "whatsapp" ? (
+          <input key="wa" aria-label={t("mb.label.whatsapp")} type="tel" required maxLength={30} autoComplete="tel" placeholder={`${t("mb.label.whatsapp")} (+66 …)`} value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className={field} />
+        ) : (
+          <input key="line" aria-label={t("mb.label.line")} required maxLength={50} autoCapitalize="none" placeholder={t("mb.label.line")} value={lineId} onChange={(e) => setLineId(e.target.value)} className={field} />
+        )}
       </div>
 
       <div className="space-y-2.5">

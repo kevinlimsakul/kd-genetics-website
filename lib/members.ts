@@ -16,6 +16,7 @@ export interface MemberCard {
   status: "Pending" | "Approved" | "Rejected";
   memberNo: string;
   validUntil: string;
+  since: string;
 }
 
 /** Card data by its secret token; null if unknown. */
@@ -37,5 +38,6 @@ export async function memberByToken(token: string): Promise<MemberCard | null> {
     status: (f["Status"] as MemberCard["status"]) ?? "Pending",
     memberNo: f["Member No"] ?? "",
     validUntil: f["Valid Until"] ?? "",
+    since: f["Decided At"] ?? f["Applied At"] ?? "",
   };
 }

@@ -27,10 +27,11 @@ export async function POST(req: NextRequest) {
   const name = text(body.name, 120);
   const email = text(body.email, 160);
   const whatsapp = text(body.whatsapp, 30);
+  const lineId = text(body.lineId, 50).replace(/^@/, "");
   const reason = REASONS[String(body.reason)];
   const photo = typeof body.photo === "string" ? body.photo : "";
   const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(photo);
-  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !whatsapp || !reason || !m) {
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !(whatsapp || lineId) || !reason || !m) {
     return NextResponse.json({ error: "Missing fields." }, { status: 400 });
   }
   const photoB64 = m[1];
@@ -49,7 +50,8 @@ export async function POST(req: NextRequest) {
         Name: name,
         Status: "Pending",
         Email: email,
-        WhatsApp: whatsapp,
+        ...(whatsapp ? { WhatsApp: whatsapp } : {}),
+        ...(lineId ? { "LINE ID": lineId } : {}),
         Reason: reason,
         Details: text(body.details, 1000),
         "Applied At": todayBkk(),
