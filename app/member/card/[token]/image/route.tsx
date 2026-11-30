@@ -38,7 +38,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ token: s
     asset("assets/fonts/Inter-wght-600.ttf"),
     asset("assets/card-bg.jpg"),
     asset("public/kd-logo.png"),
-    QRCode.toDataURL(m.memberNo, { margin: 0, width: 520, color: { dark: INK, light: CREAM } }),
+    // QR = this member's live card page, so staff can scan with any phone and
+    // see today's VALID/EXPIRED status (a saved image would stay "valid").
+    QRCode.toDataURL(new URL(`/member/card/${token}`, req.url).toString(), { margin: 0, width: 520, errorCorrectionLevel: "M", color: { dark: INK, light: CREAM } }),
   ]);
   const nameSize = m.name.length > 22 ? 62 : m.name.length > 16 ? 74 : 88;
 
@@ -146,7 +148,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ token: s
         </div>
 
         <div style={{ display: "flex", marginTop: "auto", justifyContent: "space-between", fontSize: 20, color: dim(0.4) }}>
-          <span>Show this card at the counter · Personal, not combinable</span>
+          <span>Staff: scan to check it&apos;s still valid · Personal, not combinable</span>
           <span>Tanote Bay</span>
         </div>
       </div>
