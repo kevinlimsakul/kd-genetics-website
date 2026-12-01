@@ -7,8 +7,8 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 // Poster landing page (/hello). Reached only through the QR on KD's posters,
 // so every page view here = a poster scan (Vercel Analytics).
-// The gift is deliberately non-cannabis (welcome tea): Thai rules restrict
-// promoting cannabis, and a printed cannabis discount is what gets flagged.
+// The gift is deliberately unspecified and non-cannabis ("a welcome gift",
+// chosen at the counter): Thai rules restrict promoting cannabis.
 
 const MAPS_URL = "https://maps.app.goo.gl/DwiYaDtvsqkoTsdS9";
 const WHATSAPP = "https://wa.me/66988268290";
