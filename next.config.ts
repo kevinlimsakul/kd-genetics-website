@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // The member card image route reads fonts + photo + logo from disk at
+  // runtime; make sure they ship with that function on Vercel.
+  outputFileTracingIncludes: {
+    "/member/card/[token]/image": ["./assets/**/*", "./public/kd-logo.png"],
+  },
   // kdgenetics.org/tour is the URL printed on signs/posters and encoded in the
   // QR codes. It drops the guest straight onto prices + booking form, tagged
   // src=qr so poster bookings show up as "via QR code" in Airtable. Keep this
