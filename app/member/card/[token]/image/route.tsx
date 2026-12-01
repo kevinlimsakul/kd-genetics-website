@@ -21,7 +21,9 @@ const todayBkk = () => new Date(Date.now() + 7 * 3600 * 1000).toISOString().slic
 const fmt = (iso: string, opts: Intl.DateTimeFormatOptions) =>
   iso ? new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", opts) : "";
 
-const asset = (p: string) => readFile(join(process.cwd(), p));
+// Literal paths (not a helper taking a variable): a dynamic path makes Vercel's
+// file tracing bundle the whole project (incl. public/ videos) = 250 MB function.
+const ROOT = process.cwd();
 const dataUrl = (buf: Buffer, type: string) => `data:${type};base64,${buf.toString("base64")}`;
 
 const SAMPLE: MemberCard = { name: "Anna Schmidt", status: "Approved", memberNo: "KD-0001", validUntil: "2027-11-30", since: "2026-11-30" };
@@ -33,11 +35,11 @@ export async function GET(req: Request, { params }: { params: Promise<{ token: s
 
   const valid = m.validUntil >= todayBkk();
   const [serif, sans, sansBold, bg, logo, qr] = await Promise.all([
-    asset("assets/fonts/Cormorant-Garamond-wght-600.ttf"),
-    asset("assets/fonts/Inter-wght-400.ttf"),
-    asset("assets/fonts/Inter-wght-600.ttf"),
-    asset("assets/card-bg.jpg"),
-    asset("public/kd-logo.png"),
+    readFile(join(ROOT, "assets", "fonts", "Cormorant-Garamond-wght-600.ttf")),
+    readFile(join(ROOT, "assets", "fonts", "Inter-wght-400.ttf")),
+    readFile(join(ROOT, "assets", "fonts", "Inter-wght-600.ttf")),
+    readFile(join(ROOT, "assets", "card-bg.jpg")),
+    readFile(join(ROOT, "public", "kd-logo.png")),
     // QR = member number = Loyverse "Customer code". Staff scan it at the till
     // (Add customer to ticket → camera) and Loyverse opens the member's profile.
     QRCode.toDataURL(m.memberNo, { margin: 0, width: 520, color: { dark: INK, light: CREAM } }),
