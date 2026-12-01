@@ -72,7 +72,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ token: s
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={dataUrl(bg, "image/jpeg")} width={980} height={620} style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }} alt="" />
+          <img src={dataUrl(bg, "image/jpeg")} width={980} height={620} style={{ position: "absolute", top: 0, left: 0, objectFit: "cover", borderRadius: 44 }} alt="" />
           <div
             style={{
               position: "absolute",
@@ -81,7 +81,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ token: s
               width: 980,
               height: 620,
               display: "flex",
-              background: "linear-gradient(180deg, rgba(10,12,8,0.55) 0%, rgba(10,12,8,0.15) 35%, rgba(10,12,8,0.55) 62%, rgba(10,12,8,0.94) 100%)",
+              borderRadius: 44,
+              background: "linear-gradient(180deg, rgba(10,12,8,0.55) 0%, rgba(10,12,8,0.12) 30%, rgba(10,12,8,0.62) 58%, rgba(10,12,8,0.96) 100%)",
             }}
           />
           <div style={{ position: "absolute", top: 0, left: 0, width: 980, height: 620, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 50 }}>
