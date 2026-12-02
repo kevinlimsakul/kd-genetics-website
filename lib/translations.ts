@@ -31,7 +31,7 @@ export const translations = {
       "Through the greenhouses and the sea-view garden. Seed to harvest, terpenes, and how it is really grown.",
     "tour.moment3.title": "Sit with the family",
     "tour.moment3.desc":
-      "End with a relaxed session and stories from Papa KD, the healer who started it all.",
+      "End with a relaxed session at the shop with the family behind KD, and Papa KD too when he is home.",
     "tour.family.caption": "Two generations, grown by hand.",
     "tour.pricing.eyebrow": "Two ways to join",
     "tour.pricing.heading": "Choose your tour",
@@ -64,7 +64,7 @@ export const translations = {
     "home.tour.eyebrow": "Farm Tour",
     "home.tour.heading": "Walk the farm with the family.",
     "home.tour.body":
-      "Fridays at 4:20 pm, or any other day and time on request. A guided walk of about 90 minutes from the shop up to the hillside garden above the sea, ending with a relaxed session and stories from Papa KD. Small groups, minimum 3 guests per tour, or 2 if you book VIP.",
+      "Fridays at 4:20 pm, or any other day and time on request. A guided walk of about 90 minutes from the shop up to the hillside garden above the sea, ending with a relaxed session with the family. Small groups, minimum 3 guests per tour, or 2 if you book VIP.",
     "home.tour.pay": "Pay cash or card at the shop, or by bank transfer when you book.",
     "home.tour.more": "See the full tour",
     "home.tour.tap": "Tap a tour to see what's included",
@@ -647,7 +647,7 @@ export const translations = {
       "ผ่านโรงเรือนและสวนวิวทะเล ตั้งแต่เมล็ดจนถึงการเก็บเกี่ยว เรื่องเทอร์พีน และวิธีปลูกจริง",
     "tour.moment3.title": "นั่งพักกับครอบครัว",
     "tour.moment3.desc":
-      "ปิดท้ายด้วยการนั่งสูบสบายๆ พร้อมฟังเรื่องราวจากปาป๊า KD หมอผู้เริ่มต้นทุกอย่าง",
+      "ปิดท้ายด้วยการนั่งชิลสบายๆ ที่ร้านกับครอบครัว KD และถ้าปาป๊า KD อยู่บ้าน ก็อาจได้นั่งคุยกับท่านด้วย",
     "tour.family.caption": "สองรุ่น ปลูกด้วยมือ",
     "tour.pricing.eyebrow": "สองแบบให้เลือก",
     "tour.pricing.heading": "เลือกทัวร์ของคุณ",
@@ -680,7 +680,7 @@ export const translations = {
     "home.tour.eyebrow": "ทัวร์ฟาร์ม",
     "home.tour.heading": "เดินชมฟาร์มกับครอบครัวเรา",
     "home.tour.body":
-      "วันศุกร์ 16:20 น. หรือวันเวลาอื่นตามคำขอ เดินชมประมาณ 90 นาทีจากร้านขึ้นไปถึงสวนบนเนินเขาริมทะเล ปิดท้ายด้วยการนั่งชิลและฟังเรื่องเล่าจากปาป๊า KD กลุ่มเล็ก ขั้นต่ำ 3 คนต่อทัวร์ หรือ 2 คนหากจองแบบ VIP",
+      "วันศุกร์ 16:20 น. หรือวันเวลาอื่นตามคำขอ เดินชมประมาณ 90 นาทีจากร้านขึ้นไปถึงสวนบนเนินเขาริมทะเล ปิดท้ายด้วยการนั่งชิลกับครอบครัว KD กลุ่มเล็ก ขั้นต่ำ 3 คนต่อทัวร์ หรือ 2 คนหากจองแบบ VIP",
     "home.tour.pay": "จ่ายเงินสดหรือบัตรที่ร้าน หรือโอนเงินตอนจอง",
     "home.tour.more": "ดูรายละเอียดทัวร์",
     "home.tour.tap": "แตะเพื่อดูว่าแต่ละแพ็กเกจมีอะไรบ้าง",
