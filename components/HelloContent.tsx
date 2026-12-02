@@ -4,9 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/lib/i18n";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import SaveImageButton from "@/components/SaveImageButton";
 
 // Poster landing page (/hello). Reached only through the QR on KD's posters,
 // so every page view here = a poster scan (Vercel Analytics).
+// "Save my gift pass" saves /hello/pass (PNG) to photos via the share sheet.
 // The gift is deliberately unspecified and non-cannabis ("a welcome gift",
 // chosen at the counter): Thai rules restrict promoting cannabis.
 
@@ -41,6 +43,15 @@ export default function HelloContent() {
           <p className="text-[#C9A96E] text-[10px] font-semibold uppercase tracking-[0.3em]">{t("hello.offer.label")}</p>
           <p className="font-display text-4xl">{t("hello.offer.title")}</p>
           <p className="text-white/75 text-sm font-light leading-relaxed">{t("hello.offer.body")}</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/hello/pass" alt="KD welcome gift pass" className="w-40 mx-auto rounded-xl mt-3 shadow-lg" />
+          <SaveImageButton
+            src="/hello/pass"
+            filename="KD-Welcome-Gift.png"
+            label={t("hello.pass.save")}
+            className="w-full h-12 mt-3 rounded-full bg-[#C9A96E] text-[#1E1E1E] text-sm font-semibold hover:bg-white transition-colors disabled:opacity-60"
+          />
+          <p className="text-white/50 text-[11px] font-light">{t("hello.pass.hint")}</p>
         </div>
 
         {/* Getting there */}

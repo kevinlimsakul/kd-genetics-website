@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
   // The member card image route reads fonts + photo + logo from disk at
   // runtime; make sure they ship with that function on Vercel.
   outputFileTracingIncludes: {
-    "/member/card/[token]/image": ["./assets/**/*", "./public/kd-logo.png"],
+    "/member/card/[token]/image": ["./assets/fonts/*", "./assets/card-bg.jpg", "./public/kd-logo.png"],
+    "/hello/pass": ["./assets/fonts/*", "./assets/gift-bg.jpg", "./public/kd-logo.png"],
   },
   // kdgenetics.org/tour is the URL printed on signs/posters and encoded in the
   // QR codes. It drops the guest straight onto prices + booking form, tagged

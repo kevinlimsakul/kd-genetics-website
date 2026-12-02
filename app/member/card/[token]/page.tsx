@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import SaveImageButton from "@/components/SaveImageButton";
 import { memberByToken } from "@/lib/members";
 
 // A member's digital KD card. The link (secret token) is sent to the member on
@@ -35,12 +36,12 @@ export default async function MemberCardPage({ params }: { params: Promise<{ tok
       <div className="w-full max-w-md space-y-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={img} alt={`KD member card for ${m.name}`} className="w-full rounded-2xl" />
-        <a
-          href={`${img}?download=1`}
+        <SaveImageButton
+          src={img}
+          filename="KD-Member-Card.png"
+          label="Save card to my phone · บันทึกบัตรลงมือถือ"
           className="flex items-center justify-center w-full h-12 rounded-full bg-[#A9C98A] text-[#0E100C] text-sm font-semibold hover:bg-white transition-colors"
-        >
-          Save card to my phone · บันทึกบัตรลงมือถือ
-        </a>
+        />
         <p className="text-[11px] text-white/50 text-center font-light leading-relaxed px-4">
           Show this card at the counter. Personal, can&apos;t be combined with other discounts.
           <br />
