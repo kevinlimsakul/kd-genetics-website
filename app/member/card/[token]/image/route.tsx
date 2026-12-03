@@ -135,12 +135,11 @@ export async function GET(req: Request, { params }: { params: Promise<{ token: s
             {/* Deliberately no per-product breakdown on the card (Daniel's call):
                 the welcome message + counter explain 30% flowers / 25% hash & rosin. */}
             <span style={{ fontSize: 18, letterSpacing: 8, color: LEAF }}>MEMBER PRICING</span>
-            <span style={{ fontSize: 30, color: dim(0.75), marginTop: 22 }}>Up to</span>
-            <div style={{ display: "flex", alignItems: "flex-end", marginTop: 2 }}>
-              <span style={{ fontFamily: "Cormorant", fontSize: 140, lineHeight: 0.9 }}>30%</span>
+            <div style={{ display: "flex", alignItems: "flex-end", marginTop: 26 }}>
+              <span style={{ fontFamily: "Cormorant", fontSize: 128, lineHeight: 0.9 }}>25–30%</span>
               <span style={{ fontSize: 34, color: dim(0.75), marginLeft: 16, marginBottom: 14 }}>off</span>
             </div>
-            <span style={{ fontSize: 24, color: dim(0.55), marginTop: 40 }}>Every visit, for 12 months</span>
+            <span style={{ fontSize: 24, color: dim(0.55), marginTop: 40 }}>From the first gram, every visit</span>
             <div style={{ display: "flex", alignItems: "center", marginTop: 30 }}>
               <div style={{ display: "flex", width: 14, height: 14, borderRadius: 999, background: valid ? LEAF : "#E5484D" }} />
               <span style={{ fontSize: 24, fontWeight: 600, marginLeft: 12, color: valid ? LEAF : "#E5484D" }}>
