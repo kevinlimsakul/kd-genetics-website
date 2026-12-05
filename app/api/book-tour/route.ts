@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { TOUR_CAPACITY, TOUR_PRICES, bookedGuestsByDate, tourRef } from "@/lib/tour";
+import { TOUR_CAPACITY, TOUR_PRICES, bookedGuestsByDate, isTourBreak, tourRef } from "@/lib/tour";
 import {
   type Lang,
   type Payment,
@@ -50,6 +50,9 @@ export async function POST(req: NextRequest) {
   const guests = Number(people);
   if (!name?.trim() || !contact?.trim() || !date || !(guests >= 1)) {
     return NextResponse.json({ error: "Missing required fields." }, { status: 400 });
+  }
+  if (isTourBreak(String(date))) {
+    return NextResponse.json({ error: "No tours on this date." }, { status: 400 });
   }
 
   const token = process.env.AIRTABLE_API_TOKEN;

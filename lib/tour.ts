@@ -12,6 +12,12 @@ export const TOUR_PRICES = { standard: 1250, vip: 2500 } as const; // THB per pe
 const SAME_DAY_CUTOFF_HOUR = 15; // same-day requests allowed until 15:00 Thai time
 const WEEKS_AHEAD = 8;
 
+// Closed periods (YYYY-MM-DD, both days inclusive): no Friday tours and no
+// requests. The calendar greys these days out and shows a short note until
+// the break is over; the booking API refuses them too.
+export const TOUR_BREAKS = [{ from: "2026-12-15", to: "2027-01-03" }];
+export const isTourBreak = (d: string) => TOUR_BREAKS.some((b) => d >= b.from && d <= b.to);
+
 // Next tour dates as YYYY-MM-DD, computed in Thai time (UTC+7) no matter
 // where the guest's phone or the server thinks it is.
 export function upcomingTourDates() {
@@ -24,7 +30,7 @@ export function upcomingTourDates() {
     const d = new Date(day);
     d.setUTCDate(d.getUTCDate() + i * 7);
     return d.toISOString().slice(0, 10);
-  });
+  }).filter((d) => !isTourBreak(d));
 }
 
 // Guests already holding a spot, per tour date (YYYY-MM-DD), from today on.

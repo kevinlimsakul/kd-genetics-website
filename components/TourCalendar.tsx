@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
-import { REQUEST_TIMES, TOUR_TIME, TOUR_WEEKDAY } from "@/lib/tour";
+import { REQUEST_TIMES, TOUR_BREAKS, TOUR_TIME, TOUR_WEEKDAY, isTourBreak } from "@/lib/tour";
 
 // Month calendar for the tour form. Scheduled Fridays (the next 8, from
 // upcomingTourDates) are highlighted with live spots; every other day from
@@ -78,7 +78,8 @@ export default function TourCalendar({
   const isFull = (d: string) => isScheduled(d) && leftOn(d) === 0;
   // A scheduled Friday is always pickable (other times can be requested even
   // when 4:20 is full); other days from tomorrow up to the horizon.
-  const selectable = (d: string) => isScheduled(d) || (d >= firstRequestDay && d <= lastDay);
+  const selectable = (d: string) =>
+    !isTourBreak(d) && (isScheduled(d) || (d >= firstRequestDay && d <= lastDay));
 
   const pickDay = (d: string) => {
     // Fridays pre-select the scheduled slot unless it's full.
@@ -98,11 +99,26 @@ export default function TourCalendar({
           : "bg-transparent text-[#1E1E1E]/70 border-black/10 hover:border-[#1E1E1E]/30"
     }`;
 
+  // Breaks that haven't ended yet, as a short note above the calendar.
+  const fmtDay = (d: string) =>
+    new Date(`${d}T00:00:00Z`).toLocaleDateString(locale, { day: "numeric", month: "short", timeZone: "UTC" });
+  const breakNotes = TOUR_BREAKS.filter((b) => b.to >= iso(today)).map((b) =>
+    t("tour.cal.break")
+      .replace("{from}", fmtDay(b.from))
+      .replace("{to}", fmtDay(b.to))
+      .replace("{back}", fmtDay(iso(addDays(new Date(`${b.to}T00:00:00Z`), 1))))
+  );
+
   const friday = date && isScheduled(date);
   const left = date ? leftOn(date) : null;
 
   return (
     <div className="space-y-4">
+      {breakNotes.map((n) => (
+        <p key={n} className="text-[11px] text-[#3F4B37] bg-[#5A6A4F]/10 rounded-lg px-3 py-2">
+          {n}
+        </p>
+      ))}
       <div className="border border-black/10 rounded-xl p-4">
         <div className="flex items-center justify-between mb-3">
           <button
